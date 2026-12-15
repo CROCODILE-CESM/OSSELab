@@ -22,9 +22,17 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff", "build", "twine"]
+docs = [
+    "sphinx>=7.2",
+    "pydata-sphinx-theme>=0.15",
+    "myst-parser>=3.0",
+    "sphinx-copybutton",
+    "sphinx-design",
+]
 
 [project.urls]
 Homepage = "https://github.com/CROCODILE-CESM/OSSELab"
+Documentation = "https://crocodile-cesm.github.io/OSSELab/"
 Issues = "https://github.com/CROCODILE-CESM/OSSELab/issues"
 
 [tool.hatch.version]

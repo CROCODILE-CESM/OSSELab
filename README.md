@@ -1,5 +1,7 @@
 # OSSELab
 
+**Documentation: [https://crocodile-cesm.github.io/OSSELab/](https://crocodile-cesm.github.io/OSSELab/)**
+
 Tools for Observing System Simulation Experiments (OSSEs).
 
 ## Installation
