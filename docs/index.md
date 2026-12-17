@@ -33,7 +33,14 @@ Every public class and function.
 
 ```text
 src/osselab/
-└── __init__.py      # package version
+├── __init__.py          # public API
+├── core/                # TimeWindow, Region/BoundingBox, observation table
+├── motion/              # Motion, Trajectory, Stationary
+├── schedule.py          # Every, AtTimes
+├── instruments.py       # Instrument, profile()
+├── platforms/           # Platform, registry, Mooring
+├── network.py           # Network (also a dartobsgen NetworkProvider)
+└── io/obs_seq.py        # read/write DART obs_seq via pyDARTdiags
 ```
 
 ```{toctree}
