@@ -132,6 +132,12 @@ class BalloonTrajectory(Trajectory):
         _, elapsed, _ = self._flight(times)
         return standard_pressure(elapsed * self.balloon.ascent_rate)
 
+    def phase(self, times):
+        if len(self.launch_ns) == 0:
+            return np.full(len(times), "ground", dtype=object)
+        _, _, aloft = self._flight(times)
+        return np.where(aloft, "aloft", "ground").astype(object)
+
     def level_crossings(self, pressures):
         """When and where each flight passes each pressure level.
 

@@ -28,6 +28,18 @@ OBS_COLUMNS: tuple[str, ...] = (
     "platform_type",  # e.g. "mooring"
 )
 
+#: Columns of a track table: where each platform was, for plots and animations.
+TRACK_COLUMNS: tuple[str, ...] = (
+    "time",           # datetime64[ns]
+    "longitude",      # degrees, [-180, 180)
+    "latitude",       # degrees
+    "vertical",       # the platform's own vertical position, or NaN
+    "active",         # deployed and working
+    "phase",          # optional label, e.g. "descending"; None when the motion has none
+    "platform_id",
+    "platform_type",
+)
+
 #: Vertical-unit strings DART understands, as pyDARTdiags spells them.
 VERT_UNITS: tuple[str, ...] = (
     "undefined",

@@ -43,33 +43,15 @@ Salinity is in kg/kg, so a 0.1 psu error is `1e-4`.
 
 `perfect_model_obs` only computes values for obs types listed in the
 `obs_kind_nml` of its `input.nml`. Every other type gets a missing value
-(`-888888`) and QC 1000. Check that every type in your network
-(`network.summary()`) is listed there.
+(`-888888`) and QC 1000. `osselab validate` and {func}`~osselab.run_osse`
+check that every type in your network is listed there (see {doc}`dart`).
 
 ## Building your own
 
-A one-off platform is a {py:class}`~osselab.Platform` assembled from a
-motion, a schedule and instruments:
-
-```python
-auv = ol.Platform(
-    motion=ol.TrackFile("auv_mission.csv", vertical="depth"),
-    schedule=ol.Every("10min"),
-    instruments=[ol.Instrument("GLIDER_TEMPERATURE", "height (m)", None, 0.05)],
-    platform_id="auv-1",
-)
-```
-
-The motions are {py:class}`~osselab.Stationary`,
-{py:class}`~osselab.WaypointTrack`, {py:class}`~osselab.RandomDrift`,
-{py:class}`~osselab.Sawtooth`, {py:class}`~osselab.TrackFile` and
-{py:class}`~osselab.BalloonAscent`. An instrument with `levels=None`
-records at the platform's own depth or pressure, so it needs a motion that
-has one (`Sawtooth`, `TrackFile` with a `vertical` column, `BalloonAscent`).
-
-For a reusable preset, subclass `Platform` and register it. Override
-`observe` when the samples are not simply every instrument at every
-scheduled time (see `Ship` and `RadiosondeStation` for examples).
+A platform that is not in the table is a {py:class}`~osselab.Platform`
+built from a motion, a schedule and instruments. A recorded track can
+serve as its motion. See {doc}`custom_platforms` for these, for reusable
+presets, and for new kinds of motion and schedule.
 
 ## Deploying many platforms
 

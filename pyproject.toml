@@ -15,6 +15,7 @@ dependencies = [
     "numpy>=1.26",
     "pandas>=2.2",
     "pydartdiags",
+    "pyyaml>=6.0",
 ]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
@@ -26,7 +27,14 @@ classifiers = [
 
 [project.optional-dependencies]
 # Run networks through perfect_model_obs (needs dartobsgen with NetworkProvider).
-dartobsgen = ["dartobsgen"]
+dartobsgen = ["dartobsgen", "f90nml"]
+# Ocean masks from model files and .nc tables.
+netcdf = ["xarray", "netCDF4", "scipy"]
+# .parquet tables.
+parquet = ["pyarrow"]
+# Plots and animations (pydartdiags already brings both; listed to be explicit).
+# Saving .mp4 also needs ffmpeg on the PATH.
+viz = ["matplotlib>=3.9", "plotly>=5.22"]
 dev = ["pytest", "ruff", "build", "twine"]
 docs = [
     "sphinx>=7.2",
@@ -35,6 +43,9 @@ docs = [
     "sphinx-copybutton",
     "sphinx-design",
 ]
+
+[project.scripts]
+osselab = "osselab.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/CROCODILE-CESM/OSSELab"

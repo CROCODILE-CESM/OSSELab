@@ -43,8 +43,8 @@ A `Motion` describes how a platform moves. Its `realize(window, rng)` method
 draws one concrete path, a {py:class}`~osselab.Trajectory`, which can then
 be asked for positions at any times, for its vertical position if it has
 one, and whether the platform is active (samples at inactive times are
-dropped). A random path is drawn once, so the observations, and later the
-animation track, always agree.
+dropped). A random path is drawn once, so the observations and the tracks
+drawn by {doc}`plots and animations <visualization>` always agree.
 
 ## The observation table
 

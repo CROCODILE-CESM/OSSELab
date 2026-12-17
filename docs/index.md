@@ -40,8 +40,11 @@ src/osselab/
 ├── instruments.py       # Instrument, profile()
 ├── platforms/           # Platform, registry, ocean and atmosphere presets
 ├── deploy.py            # random_in_region, regular_grid, at_positions
-├── network.py           # Network (also a dartobsgen NetworkProvider)
-└── io/obs_seq.py        # read/write DART obs_seq via pyDARTdiags
+├── network.py           # Network, TableNetwork (both dartobsgen NetworkProviders)
+├── io/                  # obs_seq read/write, table save/load, YAML config
+├── run.py               # run_osse: perfect_model_obs through dartobsgen
+├── viz/                 # maps, sections, counts, coverage, animations (matplotlib, plotly)
+└── cli.py               # the osselab command
 ```
 
 ```{toctree}

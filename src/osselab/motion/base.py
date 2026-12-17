@@ -5,9 +5,10 @@ speed, a float's drift statistics).  Calling :meth:`Motion.realize` with a
 window and a random generator gives a :class:`Trajectory`: one concrete,
 fixed path that can be asked for positions at any times.
 
-Splitting the two lets the same path serve both the observations and,
-later, the animation track.  A random walk is drawn once, in ``realize``,
-so every later question about where the platform was gets the same answer.
+Splitting the two lets the same path serve both the observations and the
+tracks that plots and animations draw.  A random walk is drawn once, in
+``realize``, so every later question about where the platform was gets the
+same answer.
 """
 
 from __future__ import annotations
@@ -48,6 +49,15 @@ class Trajectory(ABC):
         only after deployment.
         """
         return np.ones(len(times), dtype=bool)
+
+    def phase(self, times: np.ndarray) -> np.ndarray | None:
+        """A label for what the platform is doing at *times*, or ``None``.
+
+        Only for display: plots and animations can colour a track by it
+        (a glider ``"descending"`` or ``"ascending"``, a balloon ``"aloft"``
+        or ``"ground"``).  It never changes the observations.
+        """
+        return None
 
 
 class Motion(ABC):

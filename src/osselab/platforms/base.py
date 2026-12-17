@@ -148,6 +148,32 @@ class Platform:
         table["platform_type"] = self.platform_type
         return table
 
+    def track(self, trajectory: Trajectory, times) -> pd.DataFrame:
+        """Where the platform is at *times* along *trajectory*: a track table.
+
+        Columns are :data:`~osselab.core.obs.TRACK_COLUMNS`.  Uses the same
+        trajectory as :meth:`observe`, so a track evaluated at the sample
+        times passes through the observations.
+        """
+        times = np.asarray(times, dtype="datetime64[ns]")
+        n = len(times)
+        lon, lat = trajectory.positions(times) if n else (np.empty(0), np.empty(0))
+        vertical = trajectory.vertical(times) if n else None
+        phase = trajectory.phase(times) if n else None
+        return pd.DataFrame({
+            "time": times,
+            "longitude": np.asarray(lon, dtype=float),
+            "latitude": np.asarray(lat, dtype=float),
+            "vertical": np.full(n, np.nan) if vertical is None
+            else np.asarray(vertical, dtype=float),
+            "active": np.asarray(trajectory.active(times), dtype=bool) if n
+            else np.empty(0, dtype=bool),
+            "phase": np.full(n, None, dtype=object) if phase is None
+            else np.asarray(phase, dtype=object),
+            "platform_id": self.platform_id,
+            "platform_type": self.platform_type,
+        })
+
     def sample(self, window: TimeWindow, rng: np.random.Generator) -> pd.DataFrame:
         """Realize a path and observe along it, in one step."""
         return self.observe(window, self.realize(window, rng))

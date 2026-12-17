@@ -77,5 +77,11 @@ class _SawtoothTrajectory(Trajectory):
         travelled = np.where(phase < half, phase, period - phase) * s.vertical_speed
         return s.min_depth + travelled
 
+    def phase(self, times):
+        s = self.saw
+        elapsed = np.maximum((as_ns(times) - self.start_ns) / 1e9, 0.0)
+        going_down = np.mod(elapsed, s.period_seconds) < s.period_seconds / 2.0
+        return np.where(going_down, "descending", "ascending").astype(object)
+
     def active(self, times):
         return self.horizontal.active(times)

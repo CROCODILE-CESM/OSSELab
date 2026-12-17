@@ -27,32 +27,47 @@ DART's `perfect_model_obs` fills in the values from a nature run.
 
 ## Running it through `perfect_model_obs`
 
-A `Network` can be passed straight to dartobsgen, which writes one
-`obs_seq` per assimilation window and runs `perfect_model_obs` on each:
+{func}`~osselab.run_osse` writes one `obs_seq` per assimilation window, with
+values from the nature run:
 
 ```python
-import datetime
-from dartobsgen import (MOM6StateProvider, ObsGenConfig, PerfectModelSource,
-                        generate_obs_sequences)
-
-config = ObsGenConfig(
-    first_analysis=datetime.datetime(2020, 1, 16, 12),
-    end=datetime.datetime(2020, 3, 16, 12),
-    assimilation_frequency=datetime.timedelta(days=30),
-    lat_min=7, lat_max=10, lon_min=-82, lon_max=-79,
-    obs_types=["MOORING_TEMPERATURE", "MOORING_SALINITY"],
+files = ol.run_osse(
+    network,
+    pmo_run_dir="/path/to/pmo_run",        # perfect_model_obs, input.nml, ...
+    assimilation_frequency="1D",
+    model_output="/path/to/run.hist/*.nc", # MOM6 output, sliced one state per window
     output_dir="obs_out",
 )
-source = PerfectModelSource(
-    pmo_run_dir="/path/to/pmo_run",
-    obs_network=network,
-    state_provider=MOM6StateProvider("/path/to/run.hist/*.nc", cache_dir="state_cache"),
-)
-generate_obs_sequences(config, source)
 ```
 
-This needs dartobsgen with `NetworkProvider` support. See
+This needs the `dartobsgen` extra (`pip install "osselab[dartobsgen]"`).
+See {doc}`user_guide/running` for what it checks and
 {doc}`user_guide/concepts` for how observation times are handled.
+
+## The same thing in YAML
+
+```yaml
+# network.yaml
+window: {start: 2020-01-01, end: 2020-01-02}
+region: {lon: [-82, -79], lat: [7, 10]}
+seed: 0
+platforms:
+  - {type: mooring, lon: -79.975, lat: 9.725, depths: [10, 100, 300], every: 1h}
+  - {type: mooring, lon: -81.275, lat: 9.625, depths: [10, 100], every: 6h}
+dart:
+  pmo_run_dir: /path/to/pmo_run
+  assimilation_frequency: 1D
+  model_output: /path/to/run.hist/*.nc
+  output_dir: obs_out
+```
+
+```bash
+osselab validate network.yaml              # summary; checks obs types against input.nml
+osselab obs-seq network.yaml -o obs_seq.in # one obs_seq for the whole window
+osselab run network.yaml                   # one obs_seq per assimilation window
+```
+
+See {doc}`user_guide/yaml` for every key.
 
 ## Where to go next
 

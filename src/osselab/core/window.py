@@ -74,3 +74,28 @@ class TimeWindow:
 
     def __repr__(self) -> str:
         return f"TimeWindow({self.start.isoformat()!r}, {self.end.isoformat()!r})"
+
+
+def window_index(times, first_analysis, freq) -> np.ndarray:
+    """Which assimilation window each of *times* falls in.
+
+    Window ``k`` is ``(T_k - freq/2, T_k + freq/2]`` with
+    ``T_k = first_analysis + k * freq``, the convention DART and dartobsgen
+    use.  A time on a boundary belongs to the earlier window.  Times before
+    the first window give negative indices.
+
+    Returns
+    -------
+    numpy.ndarray of int64
+    """
+    freq_ns = to_timedelta(freq).value
+    lo_ns = to_timestamp(first_analysis).value - freq_ns // 2  # first window's open edge
+    t_ns = np.asarray(times, dtype="datetime64[ns]").astype(np.int64)
+    return (t_ns - lo_ns - 1) // freq_ns
+
+
+def analysis_time(times, first_analysis, freq) -> np.ndarray:
+    """The analysis time of the window each of *times* falls in (datetime64[ns])."""
+    k = window_index(times, first_analysis, freq)
+    first_ns = to_timestamp(first_analysis).value
+    return (first_ns + k * to_timedelta(freq).value).astype("datetime64[ns]")

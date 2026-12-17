@@ -85,8 +85,54 @@ Everything below is importable directly from `osselab`.
    :toctree: generated
    :nosignatures:
 
+   TableNetwork
+   save_table
+   load_table
    write_obs_seq
    read_obs_seq
+   load_config
+```
+
+## Running through DART
+
+```{eval-rst}
+.. currentmodule:: osselab
+
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+
+   run_osse
+   run.coverage_report
+   run.verify_obs_kinds
+   run.obs_kinds_from_nml
+   run.ObsKindError
+   io.config.OSSEConfig
+   io.config.DartSettings
+   io.config.ConfigError
+```
+
+## Plots and animations
+
+Import with `from osselab import viz`.
+
+```{eval-rst}
+.. currentmodule:: osselab
+
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+
+   viz.plot_map
+   viz.plot_section
+   viz.plot_counts
+   viz.plot_coverage
+   viz.animate
+   viz.save_animation
+   viz.animate_html
+   viz.snap_to_windows
+   viz.tracks_from_obs
+   viz.positions_at
 ```
 
 ## Package

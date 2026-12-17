@@ -6,7 +6,9 @@ from . import deploy
 from .core.region import BoundingBox, GridMask, Region
 from .core.window import TimeWindow
 from .instruments import Instrument, profile
+from .io.config import load_config
 from .io.obs_seq import read_obs_seq, write_obs_seq
+from .io.table import load_table, save_table
 from .motion import (
     BalloonAscent,
     Motion,
@@ -17,7 +19,7 @@ from .motion import (
     Trajectory,
     WaypointTrack,
 )
-from .network import Network
+from .network import Network, TableNetwork
 from .platforms import (
     ArgoFloat,
     Glider,
@@ -31,6 +33,7 @@ from .platforms import (
     register_platform,
     registered_platforms,
 )
+from .run import run_osse
 from .schedule import AtTimes, Every, Schedule
 
 __all__ = [
@@ -55,6 +58,7 @@ __all__ = [
     "Stationary",
     "SurfaceDrifter",
     "SurfaceStation",
+    "TableNetwork",
     "TimeWindow",
     "TrackFile",
     "Trajectory",
@@ -62,9 +66,13 @@ __all__ = [
     "__version__",
     "deploy",
     "get_platform",
+    "load_config",
+    "load_table",
     "profile",
     "read_obs_seq",
     "register_platform",
     "registered_platforms",
+    "run_osse",
+    "save_table",
     "write_obs_seq",
 ]

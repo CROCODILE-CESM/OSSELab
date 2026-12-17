@@ -76,6 +76,9 @@ class GridMask(Region):
         if steps.size == 0:
             raise ValueError("the grid needs at least two cells.")
         self._max_chord = float(steps.max())
+        # Kept for plotting (osselab.viz draws the masked-out cells as land).
+        self.lon, self.lat = lon.astype(float), lat.astype(float)
+        self.mask = mask.astype(bool)
         self._xyz = xyz.reshape(-1, 3)
         self._wet = mask.ravel().astype(bool)
         self.shape = lon.shape
