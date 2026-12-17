@@ -32,6 +32,23 @@ class Trajectory(ABC):
             Times within the window the trajectory was realized for.
         """
 
+    def vertical(self, times: np.ndarray) -> np.ndarray | None:
+        """The platform's own vertical position at *times*, or ``None``.
+
+        Only platforms that move vertically (a glider, a balloon) have one.
+        Instruments created with ``levels=None`` record at this position.
+        """
+        return None
+
+    def active(self, times: np.ndarray) -> np.ndarray:
+        """Boolean mask: is the platform deployed and working at *times*?
+
+        Samples at inactive times are dropped.  The default is always
+        active; a ship is active only between departure and arrival, a float
+        only after deployment.
+        """
+        return np.ones(len(times), dtype=bool)
+
 
 class Motion(ABC):
     """How a platform moves.  Subclass and implement :meth:`realize`."""
@@ -43,3 +60,8 @@ class Motion(ABC):
         Deterministic motions ignore *rng*.  Random ones must take all their
         randomness from it, so a network's seed reproduces the path.
         """
+
+
+def as_ns(times) -> np.ndarray:
+    """*times* as int64 nanoseconds, for interpolation."""
+    return np.asarray(times, dtype="datetime64[ns]").astype(np.int64)

@@ -119,13 +119,30 @@ class Platform:
         instrument at every scheduled time", such as a float that only
         profiles at the end of each cycle.
         """
-        times = self.schedule.times(window)
+        return self.observe_with(window, trajectory, self.schedule, self.instruments)
+
+    def observe_with(self, window: TimeWindow, trajectory: Trajectory, schedule: Schedule,
+                     instruments: Iterable[Instrument]) -> pd.DataFrame:
+        """Observe along *trajectory* with any schedule and instruments.
+
+        Samples where the trajectory is inactive are dropped.  Subclasses
+        with more than one sampling pattern (a ship's underway sensors and
+        its profile drops) call this once per pattern.
+        """
+        times = schedule.times(window)
+        times = times[trajectory.active(times)] if len(times) else times
         if len(times) == 0:
             return empty_obs_table()
         lon, lat = trajectory.positions(times)
+        vertical = trajectory.vertical(times)
+        return self._finish(
+            inst.observe(times, lon, lat, vertical) for inst in instruments
+        )
+
+    def _finish(self, parts: Iterable[pd.DataFrame]) -> pd.DataFrame:
+        """Concatenate instrument rows and fill in the platform columns."""
         table = concat_obs_tables(
-            inst.observe(times, lon, lat).assign(platform_id=None, platform_type=None)
-            for inst in self.instruments
+            p.assign(platform_id=None, platform_type=None) for p in parts
         )
         table["platform_id"] = self.platform_id
         table["platform_type"] = self.platform_type

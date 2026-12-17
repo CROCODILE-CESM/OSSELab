@@ -6,13 +6,14 @@ Every platform, built-in or your own, is made of three parts:
 
 | Part | Question it answers | Examples |
 |---|---|---|
-| {py:class}`~osselab.Motion` | Where is the platform at time *t*? | {py:class}`~osselab.Stationary` |
+| {py:class}`~osselab.Motion` | Where is the platform at time *t*? | {py:class}`~osselab.Stationary`, {py:class}`~osselab.WaypointTrack`, {py:class}`~osselab.RandomDrift`, {py:class}`~osselab.Sawtooth`, {py:class}`~osselab.TrackFile`, {py:class}`~osselab.BalloonAscent` |
 | {py:class}`~osselab.Schedule` | When does it sample? | {py:class}`~osselab.Every`, {py:class}`~osselab.AtTimes` |
 | {py:class}`~osselab.Instrument` | What does each sample record? | a DART obs type at one or more levels, with an error |
 
-Each sample produces one observation per instrument per level. Built-in
-platforms such as {py:class}`~osselab.Mooring` are these three parts with
-sensible defaults. A one-off platform can be assembled directly:
+Each sample produces one observation per instrument per level; an
+instrument with `levels=None` instead records one observation at the
+platform's own depth or pressure. Built-in platforms (see
+{doc}`platforms`) are these three parts with sensible defaults. A one-off platform can be assembled directly:
 
 ```python
 import osselab as ol
@@ -40,8 +41,10 @@ class TideGauge(ol.Platform):
 
 A `Motion` describes how a platform moves. Its `realize(window, rng)` method
 draws one concrete path, a {py:class}`~osselab.Trajectory`, which can then
-be asked for positions at any times. A random path is drawn once, so the
-observations, and later the animation track, always agree.
+be asked for positions at any times, for its vertical position if it has
+one, and whether the platform is active (samples at inactive times are
+dropped). A random path is drawn once, so the observations, and later the
+animation track, always agree.
 
 ## The observation table
 

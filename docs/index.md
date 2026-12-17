@@ -34,11 +34,12 @@ Every public class and function.
 ```text
 src/osselab/
 ├── __init__.py          # public API
-├── core/                # TimeWindow, Region/BoundingBox, observation table
-├── motion/              # Motion, Trajectory, Stationary
+├── core/                # TimeWindow, regions and masks, geo helpers, observation table
+├── motion/              # Stationary, WaypointTrack, RandomDrift, Sawtooth, TrackFile, BalloonAscent
 ├── schedule.py          # Every, AtTimes
 ├── instruments.py       # Instrument, profile()
-├── platforms/           # Platform, registry, Mooring
+├── platforms/           # Platform, registry, ocean and atmosphere presets
+├── deploy.py            # random_in_region, regular_grid, at_positions
 ├── network.py           # Network (also a dartobsgen NetworkProvider)
 └── io/obs_seq.py        # read/write DART obs_seq via pyDARTdiags
 ```

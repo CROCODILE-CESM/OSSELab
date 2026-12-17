@@ -15,6 +15,7 @@ Everything below is importable directly from `osselab`.
    TimeWindow
    Region
    BoundingBox
+   GridMask
 ```
 
 ## Platforms
@@ -28,8 +29,15 @@ Everything below is importable directly from `osselab`.
 
    Platform
    Mooring
+   ArgoFloat
+   SurfaceDrifter
+   Glider
+   Ship
+   RadiosondeStation
+   SurfaceStation
    register_platform
    get_platform
+   registered_platforms
 ```
 
 ## Building blocks
@@ -44,11 +52,28 @@ Everything below is importable directly from `osselab`.
    Motion
    Trajectory
    Stationary
+   WaypointTrack
+   RandomDrift
+   Sawtooth
+   TrackFile
+   BalloonAscent
    Schedule
    Every
    AtTimes
    Instrument
    profile
+```
+
+## Deployment
+
+```{eval-rst}
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+
+   deploy.random_in_region
+   deploy.regular_grid
+   deploy.at_positions
 ```
 
 ## Reading and writing
