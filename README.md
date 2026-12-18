@@ -4,20 +4,9 @@
 
 Tools for Observing System Simulation Experiments (OSSEs).
 
-## Installation
+## AI/SI disclaimer
 
-```bash
-pip install osselab
-```
-
-## Development
-
-```bash
-git clone https://github.com/CROCODILE-CESM/OSSELab.git
-cd OSSELab
-pip install -e ".[dev]"
-pytest
-```
+This tool was AI/SI generated.
 
 ## License
 
