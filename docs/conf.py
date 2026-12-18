@@ -2,6 +2,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 
@@ -26,9 +27,25 @@ extensions = [
     "sphinx.ext.viewcode",
     "sphinx_copybutton",
     "sphinx_design",
+    "sphinx_gallery.gen_gallery",
 ]
 
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+
+# -- sphinx-gallery ----------------------------------------------------------
+# The scripts in ../examples become the pages in gallery/ (generated, not in
+# git).  Only files named plot_*.py are run; the others are shown as code.
+
+sphinx_gallery_conf = {
+    "examples_dirs": "../examples",
+    "gallery_dirs": "gallery",
+    "filename_pattern": r"/plot_",
+    "within_subsection_order": "FileNameSortKey",
+    "remove_config_comments": True,
+    "matplotlib_animations": (True, "jshtml"),
+    "reference_url": {"osselab": None},
+    "default_thumb_file": str(Path(__file__).parent / "_static" / "gallery" / "map.png"),
+}
 
 # -- MyST --------------------------------------------------------------------
 

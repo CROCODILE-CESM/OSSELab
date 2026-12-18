@@ -20,6 +20,13 @@ Install OSSELab and run your first example.
 Concepts and how-to guides.
 :::
 
+:::{grid-item-card} {octicon}`image` Examples
+:link: gallery/index
+:link-type: doc
+
+Short examples to run or download as notebooks.
+:::
+
 :::{grid-item-card} {octicon}`code` API reference
 :link: api/index
 :link-type: doc
@@ -44,6 +51,7 @@ src/osselab/
 ├── io/                  # obs_seq read/write, table save/load, YAML config
 ├── run.py               # run_osse: perfect_model_obs through dartobsgen
 ├── viz/                 # maps, sections, counts, coverage, animations (matplotlib, plotly)
+├── data/                # small example files (a land mask) for the examples and tests
 └── cli.py               # the osselab command
 ```
 
@@ -54,5 +62,6 @@ src/osselab/
 installation
 quickstart
 user_guide/index
+gallery/index
 api/index
 ```

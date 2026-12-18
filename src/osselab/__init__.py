@@ -2,7 +2,7 @@
 
 __version__ = "0.0.1"
 
-from . import deploy
+from . import data, deploy
 from .core.region import BoundingBox, GridMask, Region
 from .core.window import TimeWindow
 from .instruments import Instrument, profile
@@ -64,6 +64,7 @@ __all__ = [
     "Trajectory",
     "WaypointTrack",
     "__version__",
+    "data",
     "deploy",
     "get_platform",
     "load_config",

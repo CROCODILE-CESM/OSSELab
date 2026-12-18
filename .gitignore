@@ -10,3 +10,6 @@ dist/
 .DS_Store
 docs/_build/
 docs/api/generated/
+docs/gallery/
+docs/sg_execution_times.rst
+osselab_output/

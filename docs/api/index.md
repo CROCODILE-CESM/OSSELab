@@ -135,6 +135,22 @@ Import with `from osselab import viz`.
    viz.positions_at
 ```
 
+## Example data
+
+```{eval-rst}
+.. automodule:: osselab.data
+   :no-members:
+
+.. currentmodule:: osselab
+
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+
+   data.get_example_data
+   data.example_data_files
+```
+
 ## Package
 
 ```{eval-rst}

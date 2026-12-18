@@ -71,5 +71,6 @@ See {doc}`user_guide/yaml` for every key.
 
 ## Where to go next
 
+- {doc}`gallery/index`: short examples, each downloadable as a notebook.
 - {doc}`user_guide/index`: concepts and how-to guides.
 - {doc}`api/index`: the full API reference.

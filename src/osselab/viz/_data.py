@@ -149,7 +149,9 @@ class LonConvention:
         if lon.size:
             span_180 = _span(lon)
             span_360 = _span(np.mod(lon, 360.0))
-            self.east = span_360 < span_180
+            # Switch only when it really helps: for data away from the dateline
+            # both spans are equal, and rounding in np.mod must not decide.
+            self.east = span_360 < span_180 - 1e-6
 
     def __call__(self, lon):
         lon = wrap_lon_180(np.asarray(lon, dtype=float))

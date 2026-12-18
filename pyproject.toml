@@ -22,7 +22,7 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Scientific/Engineering",
 ]
 
 [project.optional-dependencies]
@@ -42,6 +42,12 @@ docs = [
     "myst-parser>=3.0",
     "sphinx-copybutton",
     "sphinx-design",
+    # The example gallery runs the examples, which draw plots on the land mask.
+    "sphinx-gallery>=0.17",
+    "matplotlib>=3.9",
+    "plotly>=5.22",
+    "xarray",
+    "netCDF4",
 ]
 
 [project.scripts]
@@ -56,7 +62,7 @@ Issues = "https://github.com/CROCODILE-CESM/OSSELab/issues"
 path = "src/osselab/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "README.md", "LICENSE"]
+include = ["src", "tests", "examples", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

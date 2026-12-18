@@ -130,6 +130,16 @@ def test_lon_convention_across_dateline():
     assert list(conv(np.array([-82.0]))) == [-82.0]
 
 
+def test_lon_convention_ignores_rounding_ties():
+    # Away from the dateline both spans are equal; np.mod rounding made this
+    # pair look narrower in [0, 360) and flipped the map to 278..281.
+    from osselab.viz._data import LonConvention
+
+    lon = np.array([-79.82, -81.65])
+    assert np.ptp(np.mod(lon, 360.0)) < np.ptp(lon)   # the rounding this guards against
+    assert not LonConvention(lon).east
+
+
 # ----------------------------------------------------------------------
 # Plots (headless)
 # ----------------------------------------------------------------------
