@@ -6,7 +6,7 @@ Tools for Observing System Simulation Experiments (OSSEs).
 
 ## AI/SI disclaimer
 
-This tool was AI/SI generated.
+This tool was AI/SI generated and based on the [2026 SIParCS project by Ira Ranjan](https://www.cisl.ucar.edu/siparcs-2026-ira-ranjan).
 
 ## License
 
